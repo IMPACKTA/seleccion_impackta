@@ -37,12 +37,31 @@ export const PokedexScreenWrapper = styled.main`
         //background-color:rgba(22,22,22,0.7);
         background-color:#FFFFFF;
         width:80%;
-        height:350px;
-        overflow-y:scroll;
-        display:flex;
+        min-height:350px;
+        max-height:420px;
+        overflow-y:auto;
         margin-left:auto;
         margin-right:auto;
+        border-radius:8px;
+    }
 
+    .pokemon_list{
+        margin:0;
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:5px;
+    }
+
+    .feedback{
+        margin:0;
+        width:100%;
+        text-align:center;
+        font-weight:600;
+    }
+
+    .feedback.error{
+        color:#b30021;
     }
 
     .action_img{
@@ -69,6 +88,9 @@ export const PokedexScreenWrapper = styled.main`
         display:flex;
         flex-wrap:wrap;
         gap:10px;
+        width:520px;
+        border-radius:12px;
+        box-shadow:0 20px 40px rgba(0,0,0,0.3);
 
         input{
             width:45%;
@@ -77,8 +99,31 @@ export const PokedexScreenWrapper = styled.main`
             background-color: rgb(221,221,221);
             padding:5px;
         }
-        
-        
+        h3{
+            width:100%;
+            margin:0 0 10px 0;
+            font-size:22px;
+            text-align:center;
+        }
+
+        form{
+            width:100%;
+            display:flex;
+            flex-wrap:wrap;
+            gap:12px;
+        }
+
+        label{
+            width:48%;
+            display:flex;
+            flex-direction:column;
+            font-size:12px;
+            font-weight:600;
+            letter-spacing:0.5px;
+            text-transform:uppercase;
+            color:#555555;
+            gap:6px;
+        }
     }
 
     .close_modal{
@@ -91,14 +136,21 @@ export const PokedexScreenWrapper = styled.main`
     .btn_container{
         width:100%;
         display:flex;
-        justify-content:center;
-        margin:10px 0;
+        justify-content:flex-end;
+        gap:12px;
+        margin:10px 0 0 0;
 
         button{
             border:none;
             color:white;
             padding:5px 15px;
             background-color: #385226;
+            cursor:pointer;
+        }
+
+        button:disabled{
+            opacity:0.6;
+            cursor:not-allowed;
         }
     }
 
