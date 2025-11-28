@@ -37,12 +37,31 @@ export const PokedexScreenWrapper = styled.main`
         //background-color:rgba(22,22,22,0.7);
         background-color:#FFFFFF;
         width:80%;
-        height:350px;
-        overflow-y:scroll;
-        display:flex;
+        min-height:350px;
+        max-height:420px;
+        overflow-y:auto;
         margin-left:auto;
         margin-right:auto;
+        border-radius:8px;
+    }
 
+    .pokemon_list{
+        margin:0;
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:5px;
+    }
+
+    .feedback{
+        margin:0;
+        width:100%;
+        text-align:center;
+        font-weight:600;
+    }
+
+    .feedback.error{
+        color:#b30021;
     }
 
     .action_img{
