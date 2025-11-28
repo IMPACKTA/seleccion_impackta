@@ -1,27 +1,50 @@
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchHeaviestPokemons } from "../../redux/pokemonSlice";
+import { createPokemonThunk, fetchHeaviestPokemons } from "../../redux/pokemonSlice";
 import type { AppDispatch, RootState } from "../../redux/store";
 import PokedexScreenWrapper from "./pokedexScreen.style";
 import PokemonCard from "../../components/PokemonCard";
+import PokemonFormModal from "../../components/PokemonFormModal";
+import type { CreatePokemonPayload } from "../../types/pokemon";
 
 const PokedexScreen = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { items, status, error } = useSelector(
-    (state: RootState) => state.pokemon
-  );
+  const { items, listStatus, listError, createStatus, createError } =
+    useSelector((state: RootState) => state.pokemon);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
-    if (status === "idle") {
+    if (listStatus === "idle") {
       void dispatch(fetchHeaviestPokemons());
     }
-  }, [status, dispatch]);
+  }, [listStatus, dispatch]);
+
+  const handleOpenModal = () => setIsModalOpen(true);
+  const handleCloseModal = () => setIsModalOpen(false);
+
+  const handleCreatePokemon = async (values: CreatePokemonPayload) => {
+    try {
+      await dispatch(createPokemonThunk(values)).unwrap();
+      alert("¡Pokémon creado correctamente!");
+      setIsModalOpen(false);
+      void dispatch(fetchHeaviestPokemons());
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "No se pudo crear el Pokémon";
+      alert(message);
+    }
+  };
 
   return (
     <PokedexScreenWrapper>
       <div className="actions_container">
-        <img src="/assets/images/add_btn.png" className="action_img" />
+        <img
+          src="/assets/images/add_btn.png"
+          className="action_img"
+          alt="Añadir nuevo Pokémon"
+          onClick={handleOpenModal}
+        />
       </div>
 
       <div className="title_section">
@@ -29,22 +52,30 @@ const PokedexScreen = () => {
       </div>
 
       <div className="pokedex_container">
-        {status === "loading" && (
+        {listStatus === "loading" && (
           <p className="feedback">Cargando los 25 Pokémon más pesados…</p>
         )}
-        {status === "failed" && (
+        {listStatus === "failed" && (
           <p className="feedback error">
-            Ups, no se pudieron cargar los Pokémon: {error}
+            Ups, no se pudieron cargar los Pokémon: {listError}
           </p>
         )}
-        {status === "succeeded" && (
-          <div className="pokemon_list">
+        {listStatus === "succeeded" && (
+          <ul className="pokemon_list">
             {items.map((pokemon) => (
               <PokemonCard key={pokemon.id} pokemon={pokemon} />
             ))}
-          </div>
+          </ul>
         )}
       </div>
+
+      <PokemonFormModal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        onSubmit={handleCreatePokemon}
+        isSubmitting={createStatus === "loading"}
+        error={createError}
+      />
     </PokedexScreenWrapper>
   );
 };
